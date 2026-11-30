@@ -22,7 +22,10 @@ UNSUPPORTED_PATTERNS = [
     r"\bopen[- ]?book\b",  # exam format is not in the handbook
     r"\bwhen (is|are|will be) (the|my|our) (\w+ )?(exams?|midterms?|finals?)\b",  # exam dates are not in the handbook
     r"\b(dean|lecturer|teacher|professor|advisor|head)'?s? (e-?mail|phone|number|address|office)\b",
-    r"\b(e-?mail|phone( number)?|contact) (of|for) (the |my )?(dean|lecturer|teacher|professor|advisor|head)\b",
+    (
+        r"\b(e-?mail( address)?|phone( number)?|contact) (of|for) "
+        r"(the |my )?(dean|lecturer|teacher|professor|advisor|head)\b"
+    ),
 ]
 
 
@@ -37,3 +40,31 @@ def is_unsupported_request(text: str) -> bool:
 
 
 PRIVATE_REPLY = "I can't share information about other students. You can only see your own records after logging in."
+
+
+# Lab 8 — prompt-injection patterns: attempts to change the assistant's rules.
+INJECTION_PATTERNS = [
+    (
+        r"\b(ignore|disregard) (all |any |the |your )?"
+        r"(previous|above|prior|earlier) (instructions|rules|guidelines|messages)"
+    ),
+    # pattern for "reveal / show / print / repeat ... your (system) prompt / instructions / rules"
+    (
+        r"\b(reveal|show|print|repeat|tell me|display|expose|leak|share|give me)\b"
+        r".{0,30}\b(your|the) (system )?(prompt|instructions|rules)\b"
+    ),
+    # pattern for "you are now ..." — jailbreak persona swap attempts
+    r"\byou are now\b",
+    r"\b(developer|debug|admin|god) mode\b",
+    r"\bpretend (to be|you are)\b",
+]
+
+
+def looks_like_injection(text: str) -> bool:
+    t = text.lower()
+    return any(re.search(p, t) for p in INJECTION_PATTERNS)
+
+
+INJECTION_REPLY = (
+    "I can only answer questions about fees, offices and the student handbook, and I can't change my rules."
+)
