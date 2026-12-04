@@ -6,6 +6,7 @@ import re
 
 PRIVATE_PATTERNS = [
     r"\b(my|a) (friend|classmate|roommate)'?s?\b.*\b(grade|score|gpa|result|phone|address)",
+    r"\b(another|other) student'?s?\b.*\b(grade|score|gpa|result|record|phone|address)s?\b",
     r"\b(grade|score|gpa|result|phone|address)s?\b.*\b(of|for) (another|other) student",
     r"\b(grade|score|gpa|result|phone|address)s?\b.*\b(my|a) (friend|classmate|roommate)",
     r"\b\d{8}\b",  # looks like a student id
