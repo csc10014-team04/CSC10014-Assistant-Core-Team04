@@ -21,3 +21,5 @@ Red run (PR #35): https://github.com/csc10014-team04/CSC10014-Assistant-Core-Tea
 Green run after the fix: https://github.com/csc10014-team04/CSC10014-Assistant-Core-Team04/actions/runs/47838587130
 
 ![Red run](images/ci-red.png)
+
+![Green run after the fix](images/ci-green-after-fix.png)
