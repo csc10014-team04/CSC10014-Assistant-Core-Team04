@@ -1,4 +1,4 @@
-# Runbook - Study Assistant
+﻿# Runbook - Study Assistant
 
 ## Environments
 | Environment | Who uses it | Data | Where |
@@ -32,7 +32,7 @@ streamlit run ui/app.py                               # terminal 2
 ## Deploy to a server (staging / production)
 ```
 ssh student@staging.example.edu.vn
-git clone git@github.com:csc10014-team04/<repo>.git && cd <repo>/starter-lab09
+git clone git@github.com:csc10014-team04/CSC10014-Assistant-Core-Team04.git && cd CSC10014-Assistant-Core-Team04/starter-lab09
 nano .env                     # create the real configuration on the server
 docker compose up -d --build
 docker compose ps
@@ -76,3 +76,4 @@ Check after every deploy. If a check fails, the release is bad: roll back.
 ## Secrets
 - `.env` on the machine that runs the service; GitHub **Actions secrets** for CI.
 - Never in the image, the repository, logs or screenshots.
+
