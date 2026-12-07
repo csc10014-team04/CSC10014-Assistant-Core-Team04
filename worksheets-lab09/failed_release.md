@@ -9,10 +9,13 @@
 
 | Question | Your answer |
 |---|---|
-| Which job failed? At which step? | |
-| Paste the key error line from the log | |
-| Did the `docker` job run? Why / why not? | |
-| Could this change be merged with branch protection on? | |
-| How did you fix it (commit link)? | |
+| Which job failed? At which step? | Job `test`, step `Lint` (`ruff check .`) |
+| Paste the key error line from the log | `src/assistant_api/main.py:1:8: F401 [*] `os` imported but unused` |
+| Did the `docker` job run? Why / why not? | No, it was skipped: it has `needs: test` and `test` failed |
+| Could this change be merged with branch protection on? | No: the required check `test` is red, so the PR cannot be merged |
+| How did you fix it (commit link)? | Reverted the unused import: https://github.com/csc10014-team04/CSC10014-Assistant-Core-Team04/commit/1818bf3 |
 
 Screenshot of the red run and of the green run after the fix.
+
+Red run (PR #35): https://github.com/csc10014-team04/CSC10014-Assistant-Core-Team04/actions/runs/47838308290
+Green run after the fix: https://github.com/csc10014-team04/CSC10014-Assistant-Core-Team04/actions/runs/47838587130
