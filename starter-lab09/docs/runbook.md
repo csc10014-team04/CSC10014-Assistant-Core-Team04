@@ -1,4 +1,18 @@
-# Runbook — Study Assistant
+# Runbook - Study Assistant
+
+## Environments
+| Environment | Who uses it | Data | Where |
+|---|---|---|---|
+| development | developer | fake / seeded | laptop, `docker compose up` |
+| staging | team and testers | realistic, not real | university VM or free platform |
+| production | real students | real | faculty server |
+
+The same image moves from staging to production; only `.env` changes.
+
+## Build, release, run
+1. **Build**: CI builds `study-assistant-api:<sha>` from a commit.
+2. **Release**: give it a version tag (e.g. `0.9`) together with a configuration (`.env`).
+3. **Run**: start containers from that exact release.
 
 ## Start (local, with Docker)
 ```
@@ -15,11 +29,24 @@ uvicorn assistant_api.main:create_app --factory       # terminal 1
 streamlit run ui/app.py                               # terminal 2
 ```
 
+## Deploy to a server (staging / production)
+```
+ssh student@staging.example.edu.vn
+git clone git@github.com:csc10014-team04/<repo>.git && cd <repo>/starter-lab09
+nano .env                     # create the real configuration on the server
+docker compose up -d --build
+docker compose ps
+```
+Update an existing server: `git pull && docker compose up -d --build`.
+
 ## Health
 | Check | Command | Healthy |
 |---|---|---|
 | API alive | `curl localhost:8000/health` | `{"status":"ok"}` |
+| API ready (from Lab 10) | `curl localhost:8000/ready` | HTTP 200 |
 | Containers | `docker compose ps` | `api` is `healthy`, `ui` is `running` |
+
+Check after every deploy. If a check fails, the release is bad: roll back.
 
 ## Common problems
 | Symptom | Likely cause | Action |
@@ -32,7 +59,19 @@ streamlit run ui/app.py                               # terminal 2
 1. Merge to `main` only when CI is green.
 2. Tag the release: `git tag -a v0.9 -m "Lab 9 release" && git push origin v0.9`.
 3. Build images with the tag: `docker build -t study-assistant-api:0.9 .`
-4. **Rollback:** run the previous image tag (`study-assistant-api:0.8`), or `git revert` the bad commit and let CI rebuild.
+4. **Rollback** (every release is an immutable image, so this takes seconds):
+   ```
+   API_TAG=0.8 docker compose up -d      # start the previous image tag
+   curl localhost:8000/health            # confirm it is healthy
+   ```
+   Or `git revert` the bad commit and let CI rebuild. Keep `API_TAG` in `.env` in sync afterwards.
+
+## Where can we deploy? (bonus)
+| Target | Idea | Notes |
+|---|---|---|
+| university VM | ssh, `git pull`, `docker compose up -d` | ask the TA for access |
+| PaaS | connect the GitHub repo; the platform builds the Dockerfile | check limits and sleep rules |
+| container service | push the image to a registry; the service runs it | used in industry |
 
 ## Secrets
 - `.env` on the machine that runs the service; GitHub **Actions secrets** for CI.
